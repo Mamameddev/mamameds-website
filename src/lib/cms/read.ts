@@ -1,3 +1,4 @@
+import { decemberCompatibility } from './december-update';
 import { jobSchema } from './expansion';
 import 'server-only';
 import { cache } from 'react';
@@ -15,7 +16,7 @@ async function fetchWebsite(preview: boolean) {
   if (!result) return websiteSchema.parse(result);
   // Copy fields added in a code release may not exist in the CMS yet; use their approved defaults until edited.
   const added = Object.fromEntries(Object.keys(copyFields).filter(key => result[key] === undefined).map(key => [key, defaultWebsite[key as keyof typeof copyFields]]));
-  return websiteSchema.parse({ ...result, ...added });
+  return websiteSchema.parse(decemberCompatibility({ ...result, ...added }));
 }
 
 export const getWebsite = cache(async () => {
@@ -24,7 +25,7 @@ export const getWebsite = cache(async () => {
   if (preview) return { website: await fetchWebsite(true), preview: true };
   // Cache the validated result, not the raw response. Next retains the last good value if background refresh fails.
   const readPublished = unstable_cache(() => fetchWebsite(false),
-    ['website-v3-pages', process.env.SANITY_PROJECT_ID!, process.env.SANITY_DATASET!],
+    ['website-v4-december', process.env.SANITY_PROJECT_ID!, process.env.SANITY_DATASET!],
     { tags: [WEBSITE_TAG], revalidate: 60 });
   return { website: await readPublished(), preview: false };
 });

@@ -1201,3 +1201,19 @@ h3 {
 .nav-group-heading > a[aria-current="page"], .nav-links > a[aria-current="page"]:not(.nav-register) { color: #9c3b16; font-weight: 750; }
 .nav-links a:focus-visible, .nav-links button:focus-visible, .footer-columns nav a:focus-visible { outline: 3px solid #0c3c60; outline-offset: 4px; border-radius: 6px; }
 .footer-columns nav a:hover { color: #9c3b16; }
+
+/* Compact footer and consistent involvement cards. */
+.compact-footer { padding-block: 32px; text-align: center; }
+.compact-footer p { margin: 0 0 12px; }
+.footer-inline { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.footer-inline a { color: #0c3c60; text-decoration: none; overflow-wrap: anywhere; }
+.footer-inline a:hover { color: #9c3b16; }
+.footer-inline a:focus-visible { outline: 3px solid #0c3c60; outline-offset: 4px; border-radius: 4px; }
+.involvement-options { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.involvement-options h2 { font-size: 25px; margin: 20px 0 12px; }
+.involvement-options .primary-link { max-width: 100%; text-align: center; }
+.registration-page { max-width: 800px; }
+.registration-page > .registration-flyer { max-width: 560px; margin-inline: auto; }
+.registration-action { text-align: center; margin-top: 32px; }
+.registration-action .primary-link { max-width: 100%; }
+@media (max-width: 1023px) { .involvement-options { grid-template-columns: 1fr; } }

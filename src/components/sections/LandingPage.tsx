@@ -36,7 +36,7 @@ export function LandingPage({ website, page = 'home' }: { website: Website; page
     </div></section></>}
 
     {page === 'work' && on('work') && <>    <section id="our-work" className="page-container section-space" aria-labelledby="work-title">
-      <p className="eyebrow">{website.workEyebrow}</p><h2 id="work-title">{website.workTitle}</h2>
+      <h2 id="work-title">{website.workTitle}</h2>
       <div className="work-grid">{work.map(({ id, icon: Icon, title, text }) => <article className="work-card" key={id}>
         {content.workPhotos[id] && <Image {...content.workPhotos[id]} alt={content.workPhotos[id].alt} className="work-photo" sizes="(min-width: 1024px) 30vw, 90vw" />}
         <div className="feature-icon"><Icon size={25} aria-hidden="true" /></div><h3>{title}</h3><p>{text}</p>
@@ -55,7 +55,7 @@ export function LandingPage({ website, page = 'home' }: { website: Website; page
 
     {page === 'home' && on('homeActions') && <section className="page-container section-space action-grid" aria-label="Ways to help">
       {on('banner') && <Link href="/register" className="action-card"><span className="eyebrow">29 December</span><h2>Register for free antenatal medicine</h2><span>Register now</span></Link>}
-      <Link href="/get-involved" className="action-card"><span className="eyebrow">Get involved</span><h2>Volunteer, partner or join our team</h2><span>Find your role</span></Link>
+      <Link href="/get-involved" className="action-card"><span className="eyebrow">Get involved</span><h2>Volunteer, give or join our team</h2><span>Find your role</span></Link>
       <a href={donationUrl} className="action-card"><span className="eyebrow">Donate</span><h2>Help us reach more mothers</h2><span>Give today</span></a>
     </section>}
 
@@ -75,12 +75,5 @@ export function LandingPage({ website, page = 'home' }: { website: Website; page
       </div>
     </div></section></>}
 
-    {page === 'involved' && <section id="get-involved" className="page-container section-space" aria-labelledby="involved-title">
-      <p className="eyebrow">{website.involvedEyebrow}</p><h2 id="involved-title">{website.involvedTitle}</h2>
-      <div className="involvement-grid">
-        {on('volunteer') && <section id="volunteer" className="involvement-card" aria-labelledby="volunteer-title"><Users size={28} aria-hidden="true" /><h3 id="volunteer-title">{website.volunteerTitle}</h3><p>{website.volunteerBody}</p>{content.volunteerFormUrl && <a className="primary-link" href={content.volunteerFormUrl}>{website.volunteerButton} <Users size={18} aria-hidden="true" /></a>}</section>}
-        <section id="donate" className="involvement-card giving-card" aria-labelledby="donate-title"><Heart size={28} aria-hidden="true" /><h3 id="donate-title">{website.donateTitle}</h3><p>{website.donateBody}</p><p className="giving-status">{website.donateStatus}</p><a className="primary-link" href={donationUrl}>{website.navDonate} <Heart size={18} aria-hidden="true" /></a></section>
-      </div>
-    </section>}
   </>;
 }

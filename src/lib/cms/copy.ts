@@ -124,54 +124,14 @@ export const copyFields = {
     "value": "For questions about MamaMeds, volunteering, or supporting our work, get in touch.",
     "multiline": false
   },
-  "navAbout": {
-    "group": "settings",
-    "value": "About",
-    "multiline": false
-  },
-  "navImpact": {
-    "group": "settings",
-    "value": "Our impact",
-    "multiline": false
-  },
-  "navGallery": {
-    "group": "settings",
-    "value": "Gallery",
-    "multiline": false
-  },
-  "navFounder": {
-    "group": "settings",
-    "value": "Founder",
-    "multiline": false
-  },
-  "navInvolved": {
-    "group": "settings",
-    "value": "Get involved",
-    "multiline": false
-  },
-  "navContact": {
-    "group": "settings",
-    "value": "Contact",
-    "multiline": false
-  },
   "navDonate": {
     "group": "settings",
     "value": "Donate",
     "multiline": false
   },
-  "footerLocation": {
-    "group": "settings",
-    "value": "Nigeria / United States",
-    "multiline": false
-  },
   "linkedinLabel": {
     "group": "settings",
     "value": "MamaMeds on LinkedIn",
-    "multiline": false
-  },
-  "workEyebrow": {
-    "group": "work",
-    "value": "Our work",
     "multiline": false
   },
   "workTitle": {
@@ -221,7 +181,7 @@ export const copyFields = {
   },
   "footerStatus": {
     "group": "settings",
-    "value": "MamaMeds Maternal Health Foundation is a registered 501(c)(3) nonprofit organization.",
+    "value": "Registered 501(c)(3)",
     "multiline": false
   },
   "galleryTitle": {

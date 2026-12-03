@@ -23,15 +23,15 @@ test('old CMS documents render without new fields and new unapproved copy stays 
 test('section switches remove content and menu destinations', () => {
   const pages = expansionSchema.parse({ visibility: { about: false, founder: false, jobs: false, hero: false } });
   assert(!workLinks(pages).some(x => /about|founder/.test(x.href)));
-  assert(!involvedLinks(pages, true).some(x => x.href === '/jobs'));
+  assert.equal(involvedLinks().length, 3);
   assert(!renderToStaticMarkup(createElement(LandingPage, { website: { ...defaultWebsite, pages } })).includes('hero-copy'));
 });
-test('jobs require safe links and menu entries require open roles', () => {
+test('jobs require safe links and menu remains available without open roles', () => {
   const role = { _id: 'role', _createdAt: '2026-12-03', title: 'Coordinator', location: 'Lagos', type: 'Part-time', description: 'Support outreach', open: true, applyUrl: 'https://example.org/apply' };
   assert(jobSchema.safeParse(role).success);
   assert(!jobSchema.safeParse({ ...role, applyUrl: 'javascript:alert(1)' }).success);
-  assert(!involvedLinks(defaultWebsite.pages, false).some(x => x.href === '/jobs'));
-  assert(involvedLinks(defaultWebsite.pages, true).some(x => x.href === '/jobs'));
+  assert.deepEqual(involvedLinks().map(x => x.label), ['Volunteer', 'Donate', 'Apply for a job']);
+  assert.equal(involvedLinks()[2].href, '/get-involved#jobs');
   const html = renderToStaticMarkup(createElement(Jobs, { jobs: [], linkedin: defaultWebsite.linkedinUrl }));
   assert(html.includes('no open roles'));
 });
@@ -76,4 +76,28 @@ test('job listing removes closed roles and orders published records newest first
   ];
   const rows = await (await evaluate(parse(jobsQuery), { dataset })).get();
   assert.deepEqual(rows.map((row: {_id: string}) => row._id), ['newer', 'older']);
+});
+
+test('governance defaults supply approved copy without overwriting later edits', async () => {
+  const { decemberCopy, decemberCompatibility } = await import('../src/lib/cms/december-update');
+  const pages = expansionSchema.parse({});
+  assert.equal(pages.governance, decemberCopy.governance);
+  assert.equal(pages.consent, decemberCopy.consent);
+  assert(workLinks(pages).some(x => x.href === '/our-work#governance'));
+  assert.equal(expansionSchema.parse({ governance: 'Updated by Kasite' }).governance, 'Updated by Kasite');
+  assert.equal(decemberCompatibility({ email: 'mamamedsng@gmail.com' }).email, 'info@mamamedsng.com');
+  assert.equal(decemberCompatibility({ email: 'new@mamamedsng.com', footerStatus: 'New status' }).footerStatus, 'New status');
+});
+
+test('compact footer keeps contact and only published policy destinations', async () => {
+  const { Footer } = await import('../src/components/layout/Footer');
+  let html = renderToStaticMarkup(createElement(Footer, { website: defaultWebsite }));
+  assert(html.includes('mailto:info@mamamedsng.com'));
+  assert(!html.includes('Explore'));
+  assert(!html.includes('Nigeria / United States'));
+  assert(!html.includes('href="/privacy"'));
+  const website = { ...defaultWebsite, pages: { ...defaultWebsite.pages, privacy: 'Privacy text', safeguarding: 'Safeguarding text' } };
+  html = renderToStaticMarkup(createElement(Footer, { website }));
+  assert(html.includes('href="/privacy"'));
+  assert(html.includes('href="/safeguarding"'));
 });
