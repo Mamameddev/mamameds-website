@@ -1,0 +1,21 @@
+import { defineField, defineType, defineArrayMember } from 'sanity';
+import { sectionKeys, validatePages, validateRole } from '../src/lib/cms/expansion';
+import { httpsUrl } from '../src/lib/cms/model';
+const requiredText = (name: string, title?: string, type = 'string') => defineField({ name, title, type, validation: r => r.required().custom(v => typeof v === 'string' && !!v.trim() || 'Enter some text') });
+const safeUrl = (value: unknown) => value === undefined || httpsUrl.safeParse(value).success || 'Use an HTTPS URL';
+export const pages = defineType({ name: 'websitePages', title: 'Pages and visibility', type: 'object', fields: [
+  defineField({ name: 'visibility', title: 'Show or hide sections', type: 'object', fields: sectionKeys.map(name => defineField({ name, title: name.replace(/^./, c => c.toUpperCase()), type: 'boolean', initialValue: true, description: 'Off hides this section and its quick-jump links. New sections also need published content.' })) }),
+  defineField({ name: 'results', title: 'Home results', description: 'Include a clear target date for future goals. If empty, the existing roadmap is used.', type: 'array', of: [defineArrayMember({ type: 'object', name: 'result', fields: [requiredText('value', 'Number / headline'), requiredText('label', 'Description and period')] })], validation: r => r.max(6) }),
+  defineField({ name: 'process', title: 'How we reach a mother', description: 'Review all three steps before publishing. Hidden until three steps are ready.', type: 'array', of: [defineArrayMember({ type: 'object', name: 'step', fields: [requiredText('title'), requiredText('body', 'Description', 'text')] })], validation: r => r.max(3).custom(v => !v || v.length === 0 || v.length === 3 || 'Add all three steps before publishing') }),
+  ...['kit', 'governance', 'consent', 'privacy', 'safeguarding'].map(name => defineField({ name, title: name.replace(/^./, c => c.toUpperCase()), type: 'text', description: 'Approved plain text only. Leave empty to hide.', validation: r => r.max(50000) })),
+  defineField({ name: 'sponsors', title: 'Partner options', type: 'array', of: [defineArrayMember({ type: 'object', name: 'sponsor', fields: [requiredText('title'), requiredText('body', 'Description', 'text'), defineField({ name: 'amount', title: 'Amount (optional)', type: 'string', validation: r => r.max(100) })] })], validation: r => r.max(3) }),
+  defineField({ name: 'sponsorBrief', title: 'Published sponsor brief HTTPS download URL', type: 'url', validation: r => r.custom(safeUrl) }),
+  ...['ein', 'cac', 'address'].map(name => defineField({ name, title: name === 'address' ? 'Registered address' : name.toUpperCase(), type: 'string', description: 'Leave blank until confirmed.' })),
+  defineField({ name: 'whatsapp', title: 'WhatsApp number', type: 'string', description: 'International format, e.g. +234…; no spaces.', validation: r => r.regex(/^\+[1-9]\d{6,14}$/) }),
+  defineField({ name: 'seo', title: 'Page search / sharing text', type: 'array', of: [defineArrayMember({ type: 'object', name: 'pageSeo', fields: [defineField({ name: 'page', type: 'string', options: { list: ['work', 'involved', 'jobs', 'contact', 'privacy', 'safeguarding'] }, validation: r => r.required() }), requiredText('title'), requiredText('description', 'Description', 'text')] })], validation: r => r.max(6).custom(v => !v || new Set(v.map(x => (x as {page?: string}).page)).size === v.length || 'Only one entry per page') }),
+], validation: r => r.custom(validatePages) });
+export const job = defineType({ name: 'job', title: 'Role', type: 'document', fields: [
+  requiredText('title'), requiredText('location'), requiredText('type', 'Employment type'), requiredText('description', 'Description', 'text'),
+  defineField({ name: 'applyUrl', title: 'Application HTTPS link', type: 'url', validation: r => r.required().custom(safeUrl) }),
+  defineField({ name: 'open', title: 'Open for applications', type: 'boolean', initialValue: false, validation: r => r.required() }),
+], validation: r => r.custom(validateRole), preview: { select: { title: 'title', open: 'open', location: 'location' }, prepare: ({ title, open, location }) => ({ title, subtitle: `${open ? 'Open' : 'Closed'} · ${location ?? ''}` }) } });

@@ -1,3 +1,4 @@
+import { pages, job } from './expansion';
 import { defineType, defineField, defineArrayMember } from 'sanity';
 import { copyFields } from '../src/lib/cms/copy';
 import { cloudinaryVideo, httpsUrl, imageUrl } from '../src/lib/cms/model';
@@ -26,9 +27,10 @@ const video = defineType({ name: 'outreachVideo', title: 'Outreach video', type:
 ], preview: { select: { title: 'title', subtitle: 'src' } } });
 
 const website = defineType({ name: 'websiteContent', title: 'Website Content', type: 'document', groups: [
-  { name: 'hero', title: 'Hero', default: true }, { name: 'direction', title: 'About' }, { name: 'work', title: 'Our work' }, { name: 'impact', title: 'Impact & roadmap' },
+  { name: 'pages', title: 'Pages and visibility' }, { name: 'hero', title: 'Hero', default: true }, { name: 'direction', title: 'About' }, { name: 'work', title: 'Our work' }, { name: 'impact', title: 'Impact & roadmap' },
   { name: 'gallery', title: 'Tobi’s story & gallery' }, { name: 'founder', title: 'Founder' }, { name: 'involved', title: 'Get involved' }, { name: 'settings', title: 'Site settings' },
 ], fields: [
+  defineField({ name: 'pages', title: 'Pages and visibility', type: 'websitePages', group: 'pages' }),
   ...Object.entries(copyFields).map(([name, field]) => defineField({ name, title: titleFor(name), group: field.group, type: field.multiline ? 'text' : 'string', validation: rule => rule.required().custom(nonblank).max(5000).custom(value => typeof value === 'string' && value.trim().length > 0 || 'Enter some text') })),
   defineField({ name: 'heroPhoto', title: 'Hero photo (optional)', type: 'websitePhoto', group: 'hero' }),
   defineField({ name: 'founderPhoto', title: 'Founder portrait', type: 'websitePhoto', group: 'founder' }),
@@ -58,6 +60,7 @@ const website = defineType({ name: 'websiteContent', title: 'Website Content', t
   return new Set(ids).size === ids.length || 'Use unique video identifiers across the gallery and Tobi’s story';
 }), preview: { prepare: () => ({ title: 'Website Content', subtitle: 'MamaMeds homepage' }) } });
 const galleryPhoto = defineType({ name: 'galleryPhoto', title: 'Gallery photo', type: 'object', fields: [
+  defineField({ name: 'caption', title: 'Caption (optional, shown below photo)', type: 'string', validation: r => r.max(500) }),
   defineField({ name: 'photo', title: 'Upload photo', type: 'websitePhoto', validation: rule => rule.required() }),
 ], preview: { select: { title: 'photo.alt', media: 'photo' }, prepare: ({ title, media }) => ({ title: title || 'Gallery photo', media }) } });
-export const schemaTypes = [photo, video, galleryPhoto, website];
+export const schemaTypes = [photo, video, galleryPhoto, pages, job, website];

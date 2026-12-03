@@ -1,3 +1,4 @@
+import { jobSchema } from './expansion';
 import 'server-only';
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
@@ -6,7 +7,7 @@ import { cmsEnabled, getSanityClient } from './client';
 import { copyFields } from './copy';
 import { defaultWebsite } from './defaults';
 import { websiteSchema, WEBSITE_TAG } from './model';
-import { websiteQuery } from './query';
+import { websiteQuery, jobsQuery } from './query';
 
 async function fetchWebsite(preview: boolean) {
   const result = await getSanityClient(preview).fetch<Record<string, unknown> | null>(websiteQuery, {}, { cache: 'no-store' });
@@ -23,7 +24,17 @@ export const getWebsite = cache(async () => {
   if (preview) return { website: await fetchWebsite(true), preview: true };
   // Cache the validated result, not the raw response. Next retains the last good value if background refresh fails.
   const readPublished = unstable_cache(() => fetchWebsite(false),
-    ['website-v1', process.env.SANITY_PROJECT_ID!, process.env.SANITY_DATASET!],
+    ['website-v3-pages', process.env.SANITY_PROJECT_ID!, process.env.SANITY_DATASET!],
     { tags: [WEBSITE_TAG], revalidate: 60 });
   return { website: await readPublished(), preview: false };
+});
+
+export const getJobs = cache(async () => {
+  if (!cmsEnabled()) return [];
+  const preview = (await draftMode()).isEnabled;
+  const fetchJobs = async () => {
+    const rows = await getSanityClient(preview).fetch<unknown[]>(jobsQuery, {}, { cache: 'no-store' });
+    return rows.map(row => jobSchema.parse(row));
+  };
+  return preview ? fetchJobs() : unstable_cache(fetchJobs, ['jobs-v1', process.env.SANITY_PROJECT_ID!, process.env.SANITY_DATASET!], { tags: [WEBSITE_TAG], revalidate: 60 })();
 });

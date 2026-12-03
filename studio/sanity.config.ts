@@ -12,11 +12,12 @@ export default defineConfig({
   name: 'mamameds', title: 'MamaMeds', projectId, dataset,
   plugins: [
     structureTool({ structure: S => S.list().title('MamaMeds').items([
+      S.listItem().title('Open Roles').child(S.documentTypeList('job').title('Roles')),
       S.listItem().title('Website Content').id('websiteContent').child(S.document().schemaType('websiteContent').documentId('websiteContent')),
     ]) }),
     presentationTool({
       previewUrl: { initial: previewUrl, previewMode: { enable: '/api/draft-mode/enable' } },
-      resolve: { locations: { websiteContent: defineLocations({ locations: [{ title: 'MamaMeds homepage', href: '/' }] }) } },
+      resolve: { locations: { job: defineLocations({ locations: [{ title: 'Jobs', href: '/jobs' }] }), websiteContent: defineLocations({ locations: [{ title: 'Home', href: '/' }, { title: 'Our Work', href: '/our-work' }, { title: 'Get Involved', href: '/get-involved' }, { title: 'Contact', href: '/contact' }, { title: 'Privacy', href: '/privacy' }, { title: 'Safeguarding', href: '/safeguarding' }] }) } },
     }),
   ],
   schema: { types: schemaTypes, templates: previous => previous.filter(template => template.schemaType !== 'websiteContent') },

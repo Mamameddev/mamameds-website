@@ -15,7 +15,7 @@ export type OutreachVideo = {
   captions?: { src: string; language: string; label: string };
   transcript?: string;
 };
-export type GalleryItem = { kind: 'video'; video: OutreachVideo } | { kind: 'photo'; id: string; photo: Photo };
+export type GalleryItem = { kind: 'video'; video: OutreachVideo } | { kind: 'photo'; id: string; caption?: string; photo: Photo };
 
 const cloudinary = 'https://res.cloudinary.com/bmcmy4kk/video/upload';
 /** Preview (6s silent loop, small) and viewer (720p, with sound) MP4s for an uploaded Cloudinary video such as `v123/IMG_1.mov`. */

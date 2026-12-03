@@ -42,7 +42,7 @@ function VideoPreview({ video }: { video: OutreachVideo }) {
 function Tile({ item, onOpen, showTitle }: { item: GalleryItem; onOpen: () => void; showTitle?: boolean }) {
   if (item.kind === 'photo') return <li><button type="button" className="media-tile" aria-haspopup="dialog" aria-label={`View photo: ${item.photo.alt}`} onClick={onOpen}>
     <span className="media-frame"><Image src={item.photo.src} alt={item.photo.alt} fill sizes="(min-width: 1024px) 30vw, 50vw" loading="lazy" /></span>
-  </button></li>;
+  </button>{item.caption && <p className="media-caption">{item.caption}</p>}</li>;
   const { video } = item;
   return <li>
     <button type="button" className="media-tile" aria-haspopup="dialog" aria-label={`Play ${video.title} with sound`} onClick={onOpen}

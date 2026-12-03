@@ -475,8 +475,7 @@ h3 {
   padding-block: 14px;
 }
 .nav-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  text-decoration: none;
 }
 .nav-links .nav-donate {
   display: inline-flex;
@@ -1122,3 +1121,83 @@ h3 {
 
 .registration-details > p { margin-block: 24px; color: #53616d; }
 .registration-kit .small-note { margin-top: 20px; font-size: 12px; }
+
+/* External forms are deferred; direct links remain available without scripts. */
+.registration-form-section { max-width: 800px; margin: 56px auto; }
+.registration-form-section > p { margin-bottom: 16px; }
+.external-form { margin-top: 24px; min-height: 1050px; background: #f8fafb; border: 1px solid #d6e3ec; border-radius: 16px; overflow: hidden; }
+.external-form iframe { display: block; width: 100%; height: 1050px; border: 0; }
+.external-form-status { padding: 24px; color: #0c3c60; font-size: 14px; line-height: 1.7; }
+.external-form:has(.external-form-status) iframe { height: 900px; }
+
+/* Multi-page structure, shared navigation and editorial content. */
+.nav-group { position: relative; }
+.nav-group-heading { display: flex; align-items: center; gap: 2px; }
+.nav-group-heading button { display: grid; place-items: center; border: 0; background: transparent; color: #0c3c60; min-width: 32px; min-height: 44px; cursor: pointer; border-radius: 8px; }
+.nav-submenu { position: absolute; z-index: 40; top: 100%; left: 0; min-width: 240px; padding: 12px; border: 1px solid #d6e3ec; background: white; border-radius: 16px; box-shadow: 0 12px 30px #0c3c601a; }
+.nav-submenu:not([hidden]) { display: grid; gap: 4px; }
+.nav-submenu a { display: block; padding: 12px; border-radius: 8px; }
+.nav-submenu a:hover { background: #f0f7fb; }
+.page-intro { padding-top: 64px; padding-bottom: 8px; }
+.page-intro h1 { max-width: 900px; font-size: clamp(34px, 5vw, 56px); }
+.jump-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.jump-links a { padding: 12px 20px; border: 1px solid #bed2df; border-radius: 999px; color: #0c3c60; font-weight: 600; text-decoration: none; }
+.jump-links a:hover { background: #f0f7fb; }
+.plain-copy { white-space: pre-line; overflow-wrap: anywhere; }
+.kit-panel { margin-top: 28px; padding: 24px; background: #f0f7fb; border-radius: 20px; }
+.results-grid, .process-grid, .action-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.results-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); padding-block: 36px; }
+.result-value { font-family: var(--font-jakarta), sans-serif; font-size: clamp(26px, 3vw, 38px); font-weight: 800; margin-bottom: 12px; }
+.process-grid { padding: 0; list-style: none; margin-block: 32px; }
+.process-grid p { line-height: 1.8; color: #53616d; }
+.step-number { display: inline-grid; place-items: center; background: #f0f7fb; border-radius: 50%; width: 44px; height: 44px; margin-bottom: 20px; font-weight: 700; }
+.action-card { display: flex; flex-direction: column; gap: 18px; text-decoration: none; color: #0c3c60; background: #f0f7fb; border: 1px solid #d6e3ec; border-radius: 24px; padding: 28px; }
+.action-card:hover { border-color: #0c3c60; }
+.action-card h2 { font-size: 24px; line-height: 1.4; }
+.action-card > span:last-child { margin-top: auto; font-weight: 700; }
+.governance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.governance-grid p { line-height: 1.9; }
+.section-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 30px; }
+.jobs-list { display: grid; gap: 24px; }
+.job-card { padding: 28px; border: 1px solid #d6e3ec; border-radius: 20px; }
+.job-card p { margin-block: 20px; line-height: 1.8; }
+.job-meta { color: #53616d; }
+.sponsor-amount { font-weight: 700; }
+.media-caption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: #53616d; }
+.policy-copy { max-width: 850px; line-height: 1.9; }
+.policy-copy p + p { margin-top: 24px; }
+.footer-columns { display: grid; grid-template-columns: 1.4fr .7fr 1fr .8fr; gap: 32px; font-size: 14px; line-height: 1.8; }
+.footer-columns .footer-heading { font-size: 16px; line-height: 1.5; margin-bottom: 18px; }
+.footer-columns nav a { display: block; margin-bottom: 10px; }
+.footer-columns .contact-links { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-columns a { color: #0c3c60; overflow-wrap: anywhere; }
+.contact-page .contact-links { margin-block: 24px; }
+@media (max-width: 1100px) { .footer-columns { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .page-intro { padding-top: 40px; }
+  .process-grid, .action-grid, .governance-grid { grid-template-columns: 1fr; }
+  .nav-submenu { position: static; box-shadow: none; min-width: 0; margin-block: 4px; }
+  .nav-group { width: 100%; }
+  .nav-group-heading { justify-content: space-between; }
+  .footer-columns { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 1023px) {
+  .nav-submenu { position: static; box-shadow: none; min-width: 0; margin-block: 4px; }
+  .nav-group { width: 100%; }
+  .nav-group-heading { justify-content: space-between; }
+  .nav-links { max-height: calc(100dvh - 110px); overflow-y: auto; }
+}
+
+.nav-links .nav-register, .nav-links .nav-register:hover { color: white; }
+.job-card h2 { font-size: 24px; }
+
+/* Navigation uses color and focus outlines, never underlines. */
+.nav-links a, .nav-links a:hover, .nav-links a:focus-visible,
+.footer-columns nav a, .footer-columns nav a:hover, .footer-columns nav a:focus-visible {
+  text-decoration: none;
+}
+.nav-group-heading > a[aria-current="page"], .nav-links > a[aria-current="page"]:not(.nav-register) { color: #9c3b16; font-weight: 750; }
+.nav-links a:focus-visible, .nav-links button:focus-visible, .footer-columns nav a:focus-visible { outline: 3px solid #0c3c60; outline-offset: 4px; border-radius: 6px; }
+.footer-columns nav a:hover { color: #9c3b16; }

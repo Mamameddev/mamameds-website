@@ -1,9 +1,7 @@
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import { PageShell } from '@/components/layout/PageShell';
+import { LegacyLinks } from '@/components/layout/LegacyLinks';
 import { LandingPage } from '@/components/sections/LandingPage';
 import { getWebsite } from '@/lib/cms/read';
-import { PreviewBar } from '@/components/layout/PreviewBar';
-import { VisualEditing } from 'next-sanity/visual-editing';
 import { site } from '@/lib/site';
 
 export default async function Home() {
@@ -17,10 +15,8 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
-      {preview && <><PreviewBar /><VisualEditing /></>}
-      <Header website={website} />
-      <main id="main-content" tabIndex={-1}><aside className="registration-banner" aria-label="Upcoming outreach"><div className="page-container"><p>Pregnant? Register for free antenatal medicine on 29 December</p><a className="primary-link" href="/register">Register now</a></div></aside><LandingPage website={website} /></main>
-      <Footer website={website} />
+      <LegacyLinks />
+      <PageShell website={website} preview={preview}><LandingPage website={website} /></PageShell>
     </>
   );
 }

@@ -8,6 +8,8 @@ export const websiteQuery = `*[_type == "websiteContent" && _id == "websiteConte
   "workPhotos": { "medications": workPhotos.medications${photo}, "education": workPhotos.education${photo}, "outreach": workPhotos.outreach${photo} },
   "gallery": coalesce(gallery[]{
     _type == "outreachVideo" => {"kind": "video", "video": {...}},
-    _type == "galleryPhoto" => {"kind": "photo", "id": _key, "photo": photo${photo}}
+    _type == "galleryPhoto" => {"kind": "photo", "id": _key, ...select(defined(caption) => {caption}), "photo": photo${photo}}
   }, [])
 }`;
+
+export const jobsQuery = '*[_type == "job" && open == true] | order(_createdAt desc){_id, _createdAt, title, location, type, description, applyUrl, open}';

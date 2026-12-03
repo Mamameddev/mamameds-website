@@ -1,3 +1,4 @@
+import { expansionSchema } from './expansion';
 import { z } from 'zod';
 import { copyFields } from './copy';
 
@@ -28,10 +29,11 @@ export const videoSchema = z.object({
 const copyShape = Object.fromEntries(Object.keys(copyFields).map(key => [key, text])) as Record<keyof typeof copyFields, typeof text>;
 export const websiteSchema = z.object({
   ...copyShape,
+  pages: expansionSchema,
   heroPhoto: photoSchema.nullable(), founderPhoto: photoSchema.nullable(), workPhotos: z.object({ medications: photoSchema.nullable(), education: photoSchema.nullable(), outreach: photoSchema.nullable() }),
   founderBiography: z.array(text).min(1).max(20),
   milestones: z.array(z.object({ label: text.max(80), title: text.max(80), text: z.string().max(120).optional(), current: z.boolean() })).min(1).max(6),
-  gallery: z.array(z.discriminatedUnion('kind', [z.object({ kind: z.literal('video'), video: videoSchema }), z.object({ kind: z.literal('photo'), id: text.max(100), photo: photoSchema })])).max(40), testimonial: videoSchema.nullable(),
+  gallery: z.array(z.discriminatedUnion('kind', [z.object({ kind: z.literal('video'), video: videoSchema }), z.object({ kind: z.literal('photo'), id: text.max(100), caption: z.string().max(500).optional(), photo: photoSchema })])).max(40), testimonial: videoSchema.nullable(),
   volunteerFormUrl: httpsUrl, email: z.string().email(), instagramUrl: httpsUrl, instagramHandle: text.max(100), linkedinUrl: httpsUrl,
   name: text.max(100), organizationName: text.max(200), seoTitle: text.max(100), seoDescription: text.max(300),
   logoPhoto: photoSchema, socialPhoto: photoSchema,
